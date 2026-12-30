@@ -1002,8 +1002,8 @@ export const locales: Record<Locale, Record<string, string>> = {
     'settings.categoryMultipliers': '倍率',
     'settings.categoryOther': '其他',
     'settings.showing': '显示 {filtered} / {total} 项设置',
-    'settings.colDescription': '翻译',
-    'settings.colKey': '原选项 Key',
+    'settings.colDescription': '说明',
+    'settings.colKey': '选项',
     'settings.colValue': '值',
 
     // Console

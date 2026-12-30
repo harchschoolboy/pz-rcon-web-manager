@@ -79,18 +79,15 @@ const OptionRow: React.FC<OptionRowProps> = ({ optionKey, value, serverId, onUpd
   };
 
   return (
-    <div className="flex items-center gap-3 px-3 py-1.5 hover:bg-gray-700/30 transition">
-      {/* Description (from the game's own translations) */}
-      <span
-        className="flex-1 min-w-0 text-sm text-gray-200 truncate"
-        title={description || optionKey}
-      >
-        {description || <span className="text-gray-500">—</span>}
+    <div className="flex items-start gap-3 px-3 py-2 hover:bg-gray-700/50 transition">
+      {/* Key */}
+      <span className="text-gray-400 font-mono text-xs flex-shrink-0 w-[24%] truncate pt-0.5" title={optionKey}>
+        {optionKey}
       </span>
 
-      {/* Key */}
-      <span className="text-gray-400 font-mono text-xs flex-shrink-0 w-[26%] truncate" title={optionKey}>
-        {optionKey}
+      {/* Description (from the game's own translations) */}
+      <span className="flex-1 min-w-0 text-sm text-gray-200 whitespace-pre-line break-words">
+        {description || <span className="text-gray-500">—</span>}
       </span>
       
       {/* Value Editor */}
@@ -271,8 +268,8 @@ export const ServerSettings: React.FC = () => {
         <div className="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
           {/* Column headers */}
           <div className="flex items-center gap-3 px-3 py-2 bg-gray-900/60 border-b border-gray-700 text-xs font-medium uppercase tracking-wide text-gray-400">
+            <span className="w-[24%] flex-shrink-0">{t('settings.colKey')}</span>
             <span className="flex-1 min-w-0">{t('settings.colDescription')}</span>
-            <span className="w-[26%] flex-shrink-0">{t('settings.colKey')}</span>
             <span className="flex-1 min-w-0">{t('settings.colValue')}</span>
           </div>
           <div className="divide-y divide-gray-700/50">

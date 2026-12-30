@@ -208,9 +208,27 @@ export const SERVER_OPTION_DESCRIPTIONS: Record<string, OptionDescription> = {
   ZombieUpdateRadius: {en: "The radius for which which the bulk update for zombies is sent, set to 0.0 for the old behaviour", uk: "Радіус, для якого відправляється масове оновлення для зомбі, встановіть значення 0.0 для старої поведінки.", zh: "僵尸批量刷新半径, 设置为 0.0 则使用旧版特性"},
 };
 
+/**
+ * Keys whose tooltip mentions the literal two-character sequence "\n" as content
+ * the user should type into the option value, not as a line break.
+ * (e.g. PublicDescription: "Typing \n will create a new line in your description")
+ */
+const LITERAL_BACKSLASH_N_KEYS = new Set(['PublicDescription']);
+
+/**
+ * Normalizes the newline markup used in the game's tooltips. Both `<br>` tags and
+ * literal `\n` sequences act as line breaks in the game's tooltip renderer; the
+ * only exception is PublicDescription where `\n` is literal content.
+ */
+export const formatOptionDescription = (optionKey: string, text: string): string => {
+  const withBreaks = text.replace(/<br\s*\/?>/gi, '\n');
+  return LITERAL_BACKSLASH_N_KEYS.has(optionKey) ? withBreaks : withBreaks.replace(/\\n/g, '\n');
+};
+
 /** Returns the description for the given option key, falling back to English when the current locale is missing. */
 export const getOptionDescription = (optionKey: string, locale: Locale): string => {
   const entry = SERVER_OPTION_DESCRIPTIONS[optionKey];
   if (!entry) return '';
-  return entry[locale] || entry.en || entry.uk || entry.zh || '';
+  const text = entry[locale] || entry.en || entry.uk || entry.zh || '';
+  return formatOptionDescription(optionKey, text);
 };
