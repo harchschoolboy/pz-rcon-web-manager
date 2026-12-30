@@ -312,6 +312,9 @@ export const locales: Record<Locale, Record<string, string>> = {
     'settings.categoryMultipliers': 'Множники',
     'settings.categoryOther': 'Інше',
     'settings.showing': 'Показано {filtered} з {total} налаштувань',
+    'settings.colDescription': 'Опис',
+    'settings.colKey': 'Параметр',
+    'settings.colValue': 'Значення',
 
     // Console  
     'console.selectServer': 'Перейдіть на вкладку "Сервери" та оберіть сервер',
@@ -654,6 +657,9 @@ export const locales: Record<Locale, Record<string, string>> = {
     'settings.categoryMultipliers': 'Multipliers',
     'settings.categoryOther': 'Other',
     'settings.showing': 'Showing {filtered} of {total} settings',
+    'settings.colDescription': 'Description',
+    'settings.colKey': 'Option',
+    'settings.colValue': 'Value',
 
     // Console
     'console.selectServer': 'Go to "Servers" tab and select a server',
@@ -996,6 +1002,9 @@ export const locales: Record<Locale, Record<string, string>> = {
     'settings.categoryMultipliers': '倍率',
     'settings.categoryOther': '其他',
     'settings.showing': '显示 {filtered} / {total} 项设置',
+    'settings.colDescription': '翻译',
+    'settings.colKey': '原选项 Key',
+    'settings.colValue': '值',
 
     // Console
     'console.selectServer': '请切换到「服务器」标签并选择一个服务器',

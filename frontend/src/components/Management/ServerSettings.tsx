@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { optionsAPI, commandAPI, ServerOptionsResponse } from '../../api/client';
 import { useServerStore } from '../../store/serverStore';
 import { useI18n } from '../../i18n';
+import { getOptionDescription } from '../../i18n/serverOptionDescriptions';
 import { Settings, RefreshCw, Search, AlertCircle, Check, X, Loader2 } from 'lucide-react';
 
 // Determine value type
@@ -22,7 +23,8 @@ interface OptionRowProps {
 }
 
 const OptionRow: React.FC<OptionRowProps> = ({ optionKey, value, serverId, onUpdate }) => {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const description = getOptionDescription(optionKey, locale);
   const [editValue, setEditValue] = useState(value);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -77,9 +79,17 @@ const OptionRow: React.FC<OptionRowProps> = ({ optionKey, value, serverId, onUpd
   };
 
   return (
-    <div className="flex items-center gap-2 px-3 py-1.5 hover:bg-gray-700/30 transition">
+    <div className="flex items-center gap-3 px-3 py-1.5 hover:bg-gray-700/30 transition">
+      {/* Description (from the game's own translations) */}
+      <span
+        className="flex-1 min-w-0 text-sm text-gray-200 truncate"
+        title={description || optionKey}
+      >
+        {description || <span className="text-gray-500">—</span>}
+      </span>
+
       {/* Key */}
-      <span className="text-gray-300 font-mono text-sm flex-shrink-0 w-1/3 truncate" title={optionKey}>
+      <span className="text-gray-400 font-mono text-xs flex-shrink-0 w-[26%] truncate" title={optionKey}>
         {optionKey}
       </span>
       
@@ -155,7 +165,7 @@ const OptionRow: React.FC<OptionRowProps> = ({ optionKey, value, serverId, onUpd
 };
 
 export const ServerSettings: React.FC = () => {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { selectedServerId } = useServerStore();
   const [options, setOptions] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
@@ -188,10 +198,14 @@ export const ServerSettings: React.FC = () => {
     setOptions(prev => ({ ...prev, [key]: newValue }));
   };
 
-  const filteredOptions = Object.entries(options).filter(([key, value]) => 
-    key.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    value.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filteredOptions = Object.entries(options).filter(([key, value]) => {
+    const q = searchTerm.toLowerCase();
+    return (
+      key.toLowerCase().includes(q) ||
+      value.toLowerCase().includes(q) ||
+      getOptionDescription(key, locale).toLowerCase().includes(q)
+    );
+  });
 
   if (!selectedServerId) {
     return (
@@ -255,6 +269,12 @@ export const ServerSettings: React.FC = () => {
       {/* Options list */}
       {!loading && filteredOptions.length > 0 && (
         <div className="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
+          {/* Column headers */}
+          <div className="flex items-center gap-3 px-3 py-2 bg-gray-900/60 border-b border-gray-700 text-xs font-medium uppercase tracking-wide text-gray-400">
+            <span className="flex-1 min-w-0">{t('settings.colDescription')}</span>
+            <span className="w-[26%] flex-shrink-0">{t('settings.colKey')}</span>
+            <span className="flex-1 min-w-0">{t('settings.colValue')}</span>
+          </div>
           <div className="divide-y divide-gray-700/50">
             {filteredOptions.map(([key, value]) => (
               <OptionRow
