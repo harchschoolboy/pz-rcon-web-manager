@@ -8,6 +8,7 @@ export const LanguageSwitcher: React.FC = () => {
   const languages: { code: Locale; label: string }[] = [
     { code: 'uk', label: 'UK' },
     { code: 'en', label: 'EN' },
+    { code: 'zh', label: '中文' },
   ];
 
   return (
