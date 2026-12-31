@@ -118,7 +118,7 @@ export const SERVER_OPTION_DESCRIPTIONS: Record<string, OptionDescription> = {
   KnockedDownAllowed: {en: "WIP: Activating this setting may cause visual desynchronization of player positions.", zh: "试验功能: 启用此设置可能导致玩家位置出现视觉上的不同步."},
   LogLocalChat: {uk: "Відображати місцеві розмови у вікні чату (тільки гравці поруч бачать його)."},
   Map: {en: "Enter the foldername of the mod found in \\Steam\\steamapps\\workshop\\modID\\mods\\modName\\media\\maps\\", uk: "Увійдіть в папку з модом, яку знайдете в \\Steam\\steamapps\\workshop\\modID\\mods\\modName\\media\\maps\\", zh: "输入在 \\Steam\\steamapps\\workshop\\modID\\mods\\modName\\media\\maps\\中找到的模组的文件夹名"},
-  MapRemotePlayerVisibility: {en: "Controls display of remote players on the in-game map.\\n1=Hidden 2=Friends 3=Friends and nearby players 4=Everyone", uk: "Керує відображенням віддалених гравців на карті в грі.\\n1=Hidden 2=Friends 3=Everyone", zh: "控制远处的玩家是否显示在地图上. \\n1=隐藏 2=仅显示好友 3=朋友和附近的玩家, 4=显示所有人"},
+  MapRemotePlayerVisibility: {en: "Controls display of remote players on the in-game map.\\n1=Hidden 2=Friends 3=Friends and nearby players 4=Everyone", uk: "Керує відображенням віддалених гравців на карті в грі.\\n1=Приховані 2=Друзі 3=Друзі та гравці поблизу 4=Усі", zh: "控制远处的玩家是否显示在地图上. \\n1=隐藏 2=仅显示好友 3=朋友和附近的玩家, 4=显示所有人"},
   MaxAccountsPerUser: {en: "Limits the number of different accounts a single Steam user may create on this server. Ignored when using the Hosts button.", uk: "Ліміт кількості різних акаунтів Steam, один профіль можна створити на сервері. Ігнорується коли Steam є хостом сервера.", zh: "限制单个 Steam 用户的账户数量, 当使用'主机'按钮时被忽略."},
   MaxItemsForLootRespawn: {en: "Containers with a number of items greater, or equal to, this setting will not respawn", uk: "Якщо контейнери не вільні (кількість предметів вища ніж вказано), то генерації предметів не буде.", zh: "物品数量大于或等于此设置的容器将不会刷新"},
   MaxPacketsPerSecond: {en: "Sets the limit for processing network packets from each client on the server.", zh: "设置服务器上每个客户端处理网络数据包的限制."},
@@ -149,7 +149,7 @@ export const SERVER_OPTION_DESCRIPTIONS: Record<string, OptionDescription> = {
   PVPLogToolChat: {en: "PVP is logged to admin chat", uk: "PVP реєструється в чаті адміністратора", zh: "PVP 已记录在管理员聊天日志中"},
   PVPLogToolFile: {en: "PVP is logged to file", uk: "PVP записується у файл", zh: "PVP 已记录在服务器日志文件中"},
   PVPMeleeDamageModifier: {en: "Damage multiplier for PVP melee attacks.", uk: "Додає шкоду для атак ближнього бою в PVP.", zh: "PVP 近战攻击的伤害乘数."},
-  PVPMeleeWhileHitReaction: {en: "If true, player can hit again when struck by another player.", uk: "Якщо це так, гравець може вдарити ще раз, коли його вдарить інший гравець.", zh: "如果为启用, 玩家在硬直时可以再次被其他玩家击中."},
+  PVPMeleeWhileHitReaction: {en: "If true, player can hit again when struck by another player.", uk: "Якщо це так, гравець може вдарити ще раз, коли його вдарить інший гравець.", zh: "如果为启用, 玩家被其他玩家击中时仍可还击."},
   RCONPassword: {en: "RCON password (Pick a strong password)", uk: "Пароль RCON", zh: "RCON 密码 (请使用高强度密码)"},
   RCONPort: {en: "The port for the RCON (Remote Console)", uk: "Порт для RCON", zh: "RCON (远程控制台) 的端口"},
   RemovePlayerCorpsesOnCorpseRemoval: {en: "If enabled, when HoursForCorpseRemoval triggers, it will also remove player's corpses from the ground.", uk: "Якщо активовано, то при спрацюванні HoursForCorpseRemoval трупи гравців з землі також будуть видалятися.", zh: "如果为启用, 当\"移除尸体时间\" (HoursForCorpseRemoval) 触发时, 同时删除玩家的尸体."},
@@ -225,10 +225,10 @@ export const formatOptionDescription = (optionKey: string, text: string): string
   return LITERAL_BACKSLASH_N_KEYS.has(optionKey) ? withBreaks : withBreaks.replace(/\\n/g, '\n');
 };
 
-/** Returns the description for the given option key, falling back to English when the current locale is missing. */
+/** Returns the description for the given option key, falling back to English when the current locale is missing (or an empty string when there is no English text either). */
 export const getOptionDescription = (optionKey: string, locale: Locale): string => {
   const entry = SERVER_OPTION_DESCRIPTIONS[optionKey];
   if (!entry) return '';
-  const text = entry[locale] || entry.en || entry.uk || entry.zh || '';
+  const text = entry[locale] || entry.en || '';
   return formatOptionDescription(optionKey, text);
 };

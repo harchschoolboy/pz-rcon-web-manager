@@ -91,12 +91,12 @@ const OptionRow: React.FC<OptionRowProps> = ({ optionKey, value, serverId, onUpd
       </span>
       
       {/* Value Editor */}
-      <div className="flex-1 flex items-center gap-2">
+      <div className="flex-1 min-w-0 flex items-center gap-2">
         {valueType === 'boolean' ? (
           <select
             value={editValue}
             onChange={(e) => setEditValue(e.target.value)}
-            className={`flex-1 px-2 py-1 bg-gray-700 border rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+            className={`flex-1 min-w-0 px-2 py-1 bg-gray-700 border rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
               hasChanges ? 'border-yellow-500' : 'border-gray-600'
             } ${editValue === 'true' ? 'text-green-400' : 'text-red-400'}`}
           >
@@ -109,7 +109,7 @@ const OptionRow: React.FC<OptionRowProps> = ({ optionKey, value, serverId, onUpd
             value={editValue}
             onChange={(e) => setEditValue(e.target.value)}
             onKeyDown={handleKeyDown}
-            className={`flex-1 px-2 py-1 bg-gray-700 border rounded text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+            className={`flex-1 min-w-0 px-2 py-1 bg-gray-700 border rounded text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500 ${
               hasChanges ? 'border-yellow-500' : 'border-gray-600'
             }`}
           />
@@ -119,7 +119,7 @@ const OptionRow: React.FC<OptionRowProps> = ({ optionKey, value, serverId, onUpd
             value={editValue}
             onChange={(e) => setEditValue(e.target.value)}
             onKeyDown={handleKeyDown}
-            className={`flex-1 px-2 py-1 bg-gray-700 border rounded text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+            className={`flex-1 min-w-0 px-2 py-1 bg-gray-700 border rounded text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500 ${
               hasChanges ? 'border-yellow-500' : 'border-gray-600'
             }`}
           />
