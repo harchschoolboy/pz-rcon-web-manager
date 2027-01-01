@@ -8,10 +8,17 @@ interface I18nState {
   t: (key: string, params?: Record<string, string | number>) => string;
 }
 
+const detectDefaultLocale = (): Locale => {
+  const lang = typeof navigator !== 'undefined' ? navigator.language.toLowerCase() : 'en';
+  if (lang.startsWith('zh')) return 'zh';
+  if (lang.startsWith('uk')) return 'uk';
+  return 'en';
+};
+
 export const useI18n = create<I18nState>()(
   persist(
     (set, get) => ({
-      locale: 'en',
+      locale: detectDefaultLocale(),
       
       setLocale: (locale: Locale) => {
         set({ locale });
